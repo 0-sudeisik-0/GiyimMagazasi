@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>GOLDWEAR</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #0f0f0f; color: #fff; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .detay-container { display: flex; background: #1a1a1a; padding: 40px; border-radius: 20px; border: 1px solid #d4af37; max-width: 900px; gap: 40px; }
+        .detay-resim { width: 400px; height: 500px; border-radius: 15px; overflow: hidden; border: 1px solid #333; }
+        .detay-resim img { width: 100%; height: 100%; object-fit: cover; }
+        .detay-bilgi { flex: 1; }
+        .detay-bilgi h1 { color: #d4af37; margin-top: 0; }
+        .detay-bilgi p { color: #aaa; line-height: 1.6; }
+        .fiyat { font-size: 24px; color: #fff; font-weight: bold; margin: 20px 0; }
+        .ozellikler { background: #222; padding: 15px; border-radius: 10px; margin-bottom: 20px; }
+        .ozellikler div { margin-bottom: 5px; font-size: 14px; }
+        .btn-geri { color: #d4af37; text-decoration: none; display: inline-block; margin-top: 20px; }
+		.sepet-alani {
+		    display: flex;
+		    align-items: center;
+		    gap: 15px;
+		    margin: 25px 0;
+		}
+		.adet-secici {
+		    background: #222;
+		    border: 1px solid #d4af37;
+		    color: white;
+		    padding: 10px;
+		    border-radius: 8px;
+		    width: 65px;
+		    outline: none;
+		}
+		.btn-sepet {
+		    background: #d4af37;
+		    color: #000;
+		    border: none;
+		    padding: 12px 25px;
+		    border-radius: 8px;
+		    font-weight: bold;
+		    cursor: pointer;
+		    transition: 0.3s;
+		}
+		.btn-sepet:hover {
+		    background: #fff;
+		    transform: translateY(-2px);
+		}
+    </style>
+</head>
+<body>
+    <div class="detay-container">
+        <div class="detay-resim">
+            <img th:src="@{'/images/' + ${urun.gorsel}}" th:alt="${urun.urunAd}">
+        </div>
+        <div class="detay-bilgi">
+            <h1 th:text="${urun.urunAd}">Ürün Adı</h1>
+            <div class="fiyat" th:text="${urun.fiyat} + ' TL'">0.0 TL</div>
+            
+            <div class="ozellikler">
+                <strong>Manken Bilgileri:</strong>
+                <div th:text="'Boy: ' + ${urun.mankenBoy} + ' cm'"></div>
+                <div th:text="'Kilo: ' + ${urun.mankenKilo} + ' kg'"></div>
+                <div th:text="'Beden: ' + ${urun.mankenBeden}"></div>
+            </div>
+			<div class="sepet-alani">
+			    <input type="number" value="1" min="1" th:max="${urun.stokMiktari}" class="adet-secici">
+			    <button class="btn-sepet" onclick="sepeteEkleMesaji()">
+			        <i class="fa-solid fa-cart-plus"></i> Sepete Ekle
+			    </button>
+			</div>
+
+            <p th:text="'Renk: ' + ${urun.renk}"></p>
+			<div style="margin-top: 10px; font-weight: bold;">
+			    <span th:if="${urun.stokMiktari > 5}" style="color: #2ecc71;">
+			        <i class="fa-solid fa-check-circle"></i> Stokta Mevcut
+			    </span>
+
+				<div th:if="${urun.stokMiktari <= 5 and urun.stokMiktari > 0}">
+				    <i class="fa-solid fa-triangle-exclamation" style="color: #e67e22;"></i>
+				    <span style="color: #e67e22; font-weight: bold;" th:text="'Son ' + ${urun.stokMiktari} + ' ürün! Acele et.'"></span>
+				</div>
+				
+				<div th:if="${urun.stokMiktari == 0}" style="color: #c0392b; font-weight: bold;">
+				    <i class="fa-solid fa-circle-xmark"></i>
+				    <span style="margin-left: 5px;">Tükendi</span>
+				</div>
+			</div>
+
+            <a href="/" class="btn-geri"><i class="fa-solid fa-arrow-left"></i> Koleksiyona Dön</a>
+        </div>
+    </div>
+	<script>
+	    function sepeteEkleMesaji() {
+	        alert("Ürün başarıyla sepete eklendi!");
+	    }
+	</script>
+</body>
+</html>
